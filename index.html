@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InfinityDrive Flotila | Prenájom áut pre kuriérov Bratislava</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #0b0f17; color: #f1f5f9; }
+    .glass { background: rgba(17, 24, 39, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-black">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 glass border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center font-extrabold text-black text-lg">ID</div>
+        <div>
+          <span class="font-bold tracking-tight text-lg leading-none block">InfinityDrive</span>
+          <span class="text-[11px] text-emerald-400 uppercase tracking-widest font-semibold">Flotila Bratislava</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-sk="Vozidlá ihneď k dispozícii" data-en="Vehicles available immediately">Vozidlá ihneď k dispozícii</span>
+        </div>
+        <div class="flex bg-slate-900 rounded-lg p-1 border border-white/10 text-xs font-semibold">
+          <button onclick="setLang('sk')" id="btn-sk" class="px-2.5 py-1 rounded-md bg-emerald-500 text-black transition">SK</button>
+          <button onclick="setLang('en')" id="btn-en" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden pt-16 pb-20">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-900/25 via-transparent to-transparent pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-12 gap-10 items-center relative">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+          <span>📍 Bratislava (851 01)</span>
+          <span class="text-white/30">•</span>
+          <span>Bolt • Wolt • Bistro.sk</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.1]" data-sk="Prenájom áut pre kuriérov donášky jedla" data-en="Car Rental for Food Delivery Couriers">
+          Prenájom áut pre kuriérov donášky jedla
+        </h1>
+
+        <p class="text-slate-400 text-lg max-w-xl" data-sk="Kompletne vyservisované, úsporné vozidlá so spotrebou cca 6 l/100 km. Žiadne čakanie — sadnete a jazdíte ešte dnes." data-en="Fully serviced, fuel-efficient vehicles with ~6 l/100 km consumption. No waiting — pick up and start earning today.">
+          Kompletne vyservisované, úsporné vozidlá so spotrebou cca 6 l/100 km. Žiadne čakanie — sadnete a jazdíte ešte dnes.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#fleet" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold transition shadow-lg shadow-emerald-500/20" data-sk="Pozrieť vozidlá" data-en="View Fleet">
+            Pozrieť vozidlá
+          </a>
+          <a href="#booking" class="px-6 py-3.5 rounded-xl glass hover:bg-white/10 text-white font-semibold transition" data-sk="Rezervovať online" data-en="Book Online">
+            Rezervovať online
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+          <div>
+            <div class="text-2xl font-extrabold text-white">od 11 €</div>
+            <div class="text-xs text-slate-400" data-sk="za deň" data-en="per day">za deň</div>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-white">~6 l</div>
+            <div class="text-xs text-slate-400" data-sk="spotreba / 100 km" data-en="fuel / 100 km">spotreba / 100 km</div>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-white">7 dní</div>
+            <div class="text-xs text-slate-400" data-sk="platba vopred" data-en="paid weekly">platba vopred</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculator Card -->
+      <div class="lg:col-span-5">
+        <div class="glass rounded-2xl p-6 shadow-2xl border border-white/10">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="font-bold text-lg" data-sk="Rýchla kalkulačka" data-en="Quick Calculator">Rýchla kalkulačka</h3>
+            <span class="text-xs px-2 py-1 rounded bg-white/10 text-slate-300">Demo</span>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1.5" data-sk="Vyberte vozidlo" data-en="Select vehicle">Vyberte vozidlo</label>
+              <select id="calc-car" onchange="updateCalc()" class="w-full bg-slate-900/90 border border-white/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500">
+                <option value="11">Renault Megane (2006, 65 kW) — 11 € / deň</option>
+                <option value="11">Toyota Corolla 3D/5D (2007, 58 kW) — 11 € / deň</option>
+                <option value="11">Honda Jazz — 11 € / deň</option>
+                <option value="11">Toyota Aygo — 11 € / deň</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-400" data-sk="Dĺžka prenájmu" data-en="Rental duration">Dĺžka prenájmu</span>
+                <span class="font-bold text-emerald-400" id="calc-weeks-label">1 týždeň (7 dní)</span>
+              </div>
+              <input type="range" id="calc-weeks" min="1" max="8" value="1" oninput="updateCalc()" class="w-full accent-emerald-500 cursor-pointer" />
+            </div>
+
+            <div class="bg-slate-900/80 rounded-xl p-4 border border-white/5 flex items-center justify-between">
+              <span class="text-sm text-slate-400" data-sk="Odhadovaná cena:" data-en="Estimated total:">Odhadovaná cena:</span>
+              <span class="text-3xl font-extrabold text-emerald-400" id="calc-total">77 €</span>
+            </div>
+
+            <a href="#booking" class="block text-center w-full py-3.5 rounded-xl bg-white text-black hover:bg-slate-200 font-bold text-sm transition" data-sk="Pokračovať k rezervácii" data-en="Proceed to booking">
+              Pokračovať k rezervácii
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet -->
+  <section id="fleet" class="py-16 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="mb-10">
+        <h2 class="text-3xl font-extrabold tracking-tight" data-sk="Naše vozidlá" data-en="Our Fleet">Naše vozidlá</h2>
+        <p class="text-slate-400 mt-1" data-sk="Určené výhradne pre kuriérov platforiem Bolt, Wolt a Bistro.sk" data-en="Exclusively for Bolt, Wolt and Bistro.sk couriers">Určené výhradne pre kuriérov platforiem Bolt, Wolt a Bistro.sk</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Car 1 -->
+        <div class="glass rounded-2xl p-5 flex flex-col justify-between hover:border-emerald-500/50 transition">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400" data-sk="IHNEĎ VOĽNÉ" data-en="AVAILABLE">IHNEĎ VOĽNÉ</span>
+              <span class="font-extrabold text-lg">11 €<span class="text-xs font-normal text-slate-400">/deň</span></span>
+            </div>
+            <h3 class="font-bold text-lg">Renault Megane</h3>
+            <p class="text-xs text-slate-400 mb-4">2006 • Benzín • 65 kW</p>
+            <ul class="text-xs text-slate-300 space-y-1.5 mb-5">
+              <li>✓ Klimatizácia</li>
+              <li>✓ Zadné cúvacie senzory</li>
+              <li>✓ Spotreba cca 6 l/100 km</li>
+              <li>✓ Kompletne vyservisované</li>
+            </ul>
+          </div>
+          <a href="#booking" onclick="selectCar('Renault Megane')" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-emerald-500 hover:text-black text-center text-sm font-semibold transition" data-sk="Rezervovať" data-en="Book now">Rezervovať</a>
+        </div>
+
+        <!-- Car 2 -->
+        <div class="glass rounded-2xl p-5 flex flex-col justify-between hover:border-emerald-500/50 transition">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400" data-sk="IHNEĎ VOĽNÉ" data-en="AVAILABLE">IHNEĎ VOĽNÉ</span>
+              <span class="font-extrabold text-lg">11 €<span class="text-xs font-normal text-slate-400">/deň</span></span>
+            </div>
+            <h3 class="font-bold text-lg">Toyota Corolla</h3>
+            <p class="text-xs text-slate-400 mb-4">2007 • Benzín • 58 kW</p>
+            <ul class="text-xs text-slate-300 space-y-1.5 mb-5">
+              <li>✓ 3- a 5-dverová verzia</li>
+              <li>✓ Spoľahlivý japonský motor</li>
+              <li>✓ Nízka spotreba do mesta</li>
+              <li>✓ Pripravené na jazdu</li>
+            </ul>
+          </div>
+          <a href="#booking" onclick="selectCar('Toyota Corolla')" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-emerald-500 hover:text-black text-center text-sm font-semibold transition" data-sk="Rezervovať" data-en="Book now">Rezervovať</a>
+        </div>
+
+        <!-- Car 3 -->
+        <div class="glass rounded-2xl p-5 flex flex-col justify-between hover:border-emerald-500/50 transition">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400" data-sk="NA OTÁZKU" data-en="ON REQUEST">NA OTÁZKU</span>
+              <span class="font-extrabold text-lg">od 11 €<span class="text-xs font-normal text-slate-400">/deň</span></span>
+            </div>
+            <h3 class="font-bold text-lg">Honda Jazz</h3>
+            <p class="text-xs text-slate-400 mb-4">Benzín • Mestský hatchback</p>
+            <ul class="text-xs text-slate-300 space-y-1.5 mb-5">
+              <li>✓ Ideálne do centra BA</li>
+              <li>✓ Jednoduché parkovanie</li>
+              <li>✓ Úsporná prevádzka</li>
+              <li>✓ Pravidelný servis</li>
+            </ul>
+          </div>
+          <a href="#booking" onclick="selectCar('Honda Jazz')" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-emerald-500 hover:text-black text-center text-sm font-semibold transition" data-sk="Overiť dostupnosť" data-en="Check availability">Overiť dostupnosť</a>
+        </div>
+
+        <!-- Car 4 -->
+        <div class="glass rounded-2xl p-5 flex flex-col justify-between hover:border-emerald-500/50 transition">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400" data-sk="NA OTÁZKU" data-en="ON REQUEST">NA OTÁZKU</span>
+              <span class="font-extrabold text-lg">od 11 €<span class="text-xs font-normal text-slate-400">/deň</span></span>
+            </div>
+            <h3 class="font-bold text-lg">Toyota Aygo</h3>
+            <p class="text-xs text-slate-400 mb-4">Benzín • Mini mestské auto</p>
+            <ul class="text-xs text-slate-300 space-y-1.5 mb-5">
+              <li>✓ Minimálna spotreba paliva</li>
+              <li>✓ Zaparkujete kdekoľvek</li>
+              <li>✓ Ideálne na Bolt/Wolt</li>
+              <li>✓ Rýchle odovzdanie</li>
+            </ul>
+          </div>
+          <a href="#booking" onclick="selectCar('Toyota Aygo')" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-emerald-500 hover:text-black text-center text-sm font-semibold transition" data-sk="Overiť dostupnosť" data-en="Check availability">Overiť dostupnosť</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section id="booking" class="py-16 border-t border-white/5">
+    <div class="max-w-3xl mx-auto px-5">
+      <div class="glass rounded-3xl p-8 border border-white/10">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-extrabold" data-sk="Rezervovať vozidlo" data-en="Book a Vehicle">Rezervovať vozidlo</h2>
+          <p class="text-slate-400 text-sm mt-2" data-sk="Vyplňte krátky formulár a Martin vás bude kontaktovať." data-en="Fill out the short form and Martin will contact you shortly.">Vyplňte krátky formulár a Martin vás bude kontaktovať.</p>
+        </div>
+
+        <form onsubmit="handleSubmit(event)" class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1" data-sk="Vaše meno" data-en="Your name">Vaše meno</label>
+            <input type="text" required placeholder="Napr. Lukáš" class="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1" data-sk="Telefónne číslo / WhatsApp" data-en="Phone / WhatsApp">Telefónne číslo / WhatsApp</label>
+            <input type="tel" required placeholder="+421 9XX XXX XXX" class="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1" data-sk="Platforma" data-en="Platform">Platforma</label>
+            <select class="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500">
+              <option>Bolt Food</option>
+              <option>Wolt</option>
+              <option>Bistro.sk</option>
+              <option>Viacero platforiem</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1" data-sk="Preferované vozidlo" data-en="Preferred vehicle">Preferované vozidlo</label>
+            <select id="form-car" class="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500">
+              <option>Renault Megane (11 €/deň)</option>
+              <option>Toyota Corolla (11 €/deň)</option>
+              <option>Honda Jazz</option>
+              <option>Toyota Aygo</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 pt-2">
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold transition shadow-lg shadow-emerald-500/20" data-sk="Odoslať nezáväznú žiadosť" data-en="Send Booking Request">
+              Odoslať nezáväznú žiadosť
+            </button>
+          </div>
+        </form>
+        <div id="form-success" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm text-center">
+          ✅ Demo: žiadosť odoslaná! V plnej verzii príde priamo do vášho Telegramu / WhatsAppu / e-mailu.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 border-t border-white/5 text-center text-xs text-slate-500">
+    <p>© 2026 InfinityDrive Flotila • 851 01 Bratislava • Kontakt: Martin (091X XXX XXX)</p>
+    <p class="mt-1 text-slate-600">Ukážková demo verzia vytvorená na mieru podľa inzerátu na Bazoš.sk</p>
+  </footer>
+
+  <script>
+    function updateCalc() {
+      const price = Number(document.getElementById('calc-car').value);
+      const weeks = Number(document.getElementById('calc-weeks').value);
+      const days = weeks * 7;
+      document.getElementById('calc-weeks-label').textContent = weeks === 1 ? '1 týždeň (7 dní)' : `${weeks} týždne (${days} dní)`;
+      document.getElementById('calc-total').textContent = `${price * days} €`;
+    }
+    function selectCar(name) {
+      const sel = document.getElementById('form-car');
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text.includes(name)) sel.selectedIndex = i;
+      }
+    }
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('form-success').classList.remove('hidden');
+    }
+    function setLang(lang) {
+      document.getElementById('btn-sk').className = lang === 'sk' ? 'px-2.5 py-1 rounded-md bg-emerald-500 text-black transition' : 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition';
+      document.getElementById('btn-en').className = lang === 'en' ? 'px-2.5 py-1 rounded-md bg-emerald-500 text-black transition' : 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition';
+      document.querySelectorAll('[data-sk]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+    }
+  </script>
+</body>
+</html>
